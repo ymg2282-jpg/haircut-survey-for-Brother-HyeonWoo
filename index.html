@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>낙성대동 미용실 가격 설문</title>
-<meta name="description" content="낙성대동에 새로 여는 미용실의 시술 가격을 정하려고 해요. 5분만 의견을 들려주세요.">
-<meta property="og:title" content="낙성대동 미용실 가격 설문 (5분)">
-<meta property="og:description" content="새로 여는 미용실의 시술 가격을 정하려고 해요. 평소 느끼시는 그대로 답해 주세요.">
+<title>낙성대동 바버샵 가격 설문</title>
+<meta name="description" content="낙성대동에 새로 여는 바버샵의 시술 가격을 정하려고 해요. 3분만 의견을 들려주세요.">
+<meta property="og:title" content="낙성대동 바버샵 가격 설문 (3분)">
+<meta property="og:description" content="새로 여는 바버샵의 시술 가격을 정하려고 해요. 평소 느끼시는 그대로 답해 주세요.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -155,13 +155,12 @@
 <main class="wrap" id="main">
   <header class="hero">
     <p class="eyebrow" id="shopName"></p>
-    <h1>미용실 시술 가격,<br>얼마가 적당할까요?</h1>
-    <p>서울 관악구 낙성대동에 미용실 오픈을 준비하고 있어요. 커트·펌·염색·탈색 가격을 정하는 데 참고하려고 해요.</p>
+    <h1>바버샵 시술 가격,<br>얼마가 적당할까요?</h1>
+    <p>서울 관악구 낙성대동에 바버샵 오픈을 준비하고 있어요.</p>
     <p>정답은 없어요. 평소 느끼시는 그대로 답해 주세요.</p>
     <ul class="facts">
-      <li>약 5분</li>
-      <li>이름·연락처는 묻지 않아요</li>
-      <li>가격은 단발(어깨 위) 기준</li>
+      <li>약 3분</li>
+      <li>성함은 원하시는 분만</li>
     </ul>
   </header>
 
@@ -185,23 +184,22 @@
    SHOP_NAME   → 화면 맨 위에 보일 이름
    ========================================================= */
 const CONFIG = {
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxj-1z0DRk5ejaGrytvHPC-_fQXCoVzqcAPY44GGU5f0jqwr1nCtFzigbKCOZ9vG0Nt/exec',
-  SHOP_NAME: '낙성대동 새 미용실 오픈 준비 중',
+  SCRIPT_URL: '',
+  SHOP_NAME: '낙성대동 새 바버샵 오픈 준비 중',
 };
 
 /* ---------------- 문항 ----------------
    col  : 구글 시트의 열 이름 (바꾸면 시트에 새 열이 생겨요)
-   show : 성별에 따라 보여줄 문항
+   show : (선택) 조건에 따라 보여줄 문항
    -------------------------------------- */
 const SKIP = '이 시술은 받지 않아요';
-const forMen = a => a.Q1 !== '여성';
-const forWomen = a => a.Q1 !== '남성';
-const price = (...labels) => labels;
 
 const SECTIONS = [
   {
     title: '나에 대해',
     items: [
+      { id: 'NAME', col: '성함', type: 'text', numbered: false,
+        label: '성함', hint: '적어 주실 수 있는 분만 적어 주세요. 비워 두셔도 괜찮아요.' },
       { id: 'Q1', col: 'Q1 성별', type: 'radio', required: true, cols2: true,
         label: '성별을 알려주세요.',
         options: ['남성', '여성', '답하지 않음'] },
@@ -214,97 +212,54 @@ const SECTIONS = [
       { id: 'Q4', col: 'Q4 지역과의 관계', type: 'checkbox', required: true,
         label: '낙성대·서울대입구역·봉천동 근처와는 어떤 관계인가요?', hint: '해당하는 것 모두',
         options: ['이 근처에 산다', '이 근처에서 일하거나 학교에 다닌다', '가끔 들른다', '거의 오지 않는다'] },
-      { id: 'Q5', col: 'Q5 머리 길이', type: 'radio', required: true,
-        label: '지금 머리 길이는 어느 정도인가요?',
-        options: ['짧은 머리(귀 위)', '단발(어깨 위)', '중간 기장(어깨~가슴)', '긴 머리(가슴 아래)'] },
     ],
   },
   {
-    title: '미용실 이용 습관',
+    title: '머리 손질 습관',
     items: [
-      { id: 'Q6', col: 'Q6 방문 주기', type: 'radio', required: true,
-        label: '미용실에 얼마나 자주 가세요?',
-        options: ['3주에 한 번 이상', '한 달에 한 번쯤', '두 달에 한 번쯤', '석 달에 한 번쯤', '그보다 드물게'] },
-      { id: 'Q7', col: 'Q7 최근 1년 받은 시술', type: 'checkbox', required: true, cols2: true,
-        label: '최근 1년 동안 받은 시술을 모두 골라 주세요.',
-        options: ['커트', '일반펌', '다운펌', '셋팅·디지털펌', '매직·볼륨매직', '전체 염색', '뿌리 염색', '탈색', '클리닉(영양)', '드라이·스타일링'] },
-      { id: 'Q8', col: 'Q8 1회 평균 지출', type: 'radio', required: true, cols2: true,
-        label: '미용실 한 번 갈 때 보통 얼마를 쓰세요?',
-        options: ['2만원 미만', '2만~4만원', '4만~7만원', '7만~10만원', '10만~15만원', '15만원 이상'] },
-      { id: 'Q9', col: 'Q9 미용실 선택 기준', type: 'checkbox', required: true, max: 3, cols2: true,
-        label: '미용실을 고를 때 가장 중요한 것은?', hint: '최대 3개',
-        options: ['가격', '실력·후기', '집이나 직장과 가까움', '예약 편의', '친절한 상담', '매장 분위기·청결', '늘 같은 디자이너', '할인·이벤트'] },
-      { id: 'Q10', col: 'Q10 미용실 찾는 경로', type: 'checkbox', required: true, cols2: true,
-        label: '새 미용실은 주로 어떻게 찾으세요?', hint: '해당하는 것 모두',
+      { id: 'Q5', col: 'Q5 방문 주기', type: 'radio', required: true,
+        label: '미용실이나 바버샵에 얼마나 자주 가세요?',
+        options: ['2~3주에 한 번', '한 달에 한 번', '두 달에 한 번'] },
+      { id: 'Q6', col: 'Q6 1회 평균 지출', type: 'radio', required: true, cols2: true,
+        label: '한 번 갈 때 보통 얼마를 쓰세요?',
+        options: ['1만원대', '2만~3만원대', '4만~5만원대', '6만~8만원대', '9만원대', '10만원 이상'] },
+      { id: 'Q7', col: 'Q7 매장 선택 기준', type: 'checkbox', required: true, max: 3, cols2: true,
+        label: '미용실·바버샵을 고를 때 가장 중요한 것은?', hint: '최대 3개',
+        options: ['가격', '실력·후기', '집이나 직장과 가까움', '예약 편의', '친절한 상담', '매장 분위기·청결', '늘 같은 담당자', '할인·이벤트'] },
+      { id: 'Q8', col: 'Q8 매장 찾는 경로', type: 'checkbox', required: true, cols2: true,
+        label: '새로운 곳은 주로 어떻게 찾으세요?', hint: '해당하는 것 모두',
         options: ['네이버 지도·예약', '인스타그램', '당근', '카카오맵', '지인 추천', '지나가다 보고'] },
     ],
   },
   {
     title: '시술별 적당한 가격',
-    note: '"이 정도면 적당하다" 싶은 가격을 골라 주세요. 길이 표시가 없으면 단발(어깨 위) 기준이에요.',
+    note: '"이 정도면 적당하다" 싶은 가격을 골라 주세요.',
     items: [
-      { id: 'Q11', col: 'Q11 남성 커트', type: 'price', show: forMen,
+      { id: 'Q9', col: 'Q9 남성 커트', type: 'price',
         label: '남성 커트', hint: '샴푸·기본 스타일링 포함',
-        options: price('15,000원 미만', '15,000~18,000원', '18,000~21,000원', '21,000~25,000원', '25,000~30,000원', '30,000원 이상') },
-      { id: 'Q12', col: 'Q12 여성 커트', type: 'price', show: forWomen,
-        label: '여성 커트', hint: '샴푸·기본 드라이 포함',
-        options: price('15,000원 미만', '15,000~20,000원', '20,000~25,000원', '25,000~30,000원', '30,000~35,000원', '35,000원 이상') },
-      { id: 'Q13', col: 'Q13 남성 펌', type: 'price', show: forMen,
-        label: '남성 펌', hint: '애즈펌·가르마펌 등, 커트 포함',
-        options: price('40,000원 미만', '40,000~50,000원', '50,000~60,000원', '60,000~70,000원', '70,000~80,000원', '80,000원 이상') },
-      { id: 'Q14', col: 'Q14 다운펌', type: 'price', show: forMen,
-        label: '다운펌', hint: '옆머리·뒷머리 누르는 펌만',
-        options: price('20,000원 미만', '20,000~30,000원', '30,000~40,000원', '40,000원 이상') },
-      { id: 'Q15', col: 'Q15 여성 일반펌', type: 'price', show: forWomen,
-        label: '여성 일반펌', hint: '단발 기준',
-        options: price('40,000원 미만', '40,000~55,000원', '55,000~70,000원', '70,000~85,000원', '85,000~100,000원', '100,000원 이상') },
-      { id: 'Q16', col: 'Q16 셋팅·디지털펌', type: 'price', show: forWomen,
-        label: '셋팅·디지털펌 (열펌)', hint: '단발 기준',
-        options: price('70,000원 미만', '70,000~90,000원', '90,000~110,000원', '110,000~130,000원', '130,000~150,000원', '150,000원 이상') },
-      { id: 'Q17', col: 'Q17 매직·볼륨매직', type: 'price', show: forWomen,
-        label: '매직·볼륨매직', hint: '단발 기준',
-        options: price('70,000원 미만', '70,000~90,000원', '90,000~110,000원', '110,000~130,000원', '130,000~150,000원', '150,000원 이상') },
-      { id: 'Q18', col: 'Q18 전체 염색', type: 'price',
-        label: '전체 염색', hint: '단발 기준, 일반 염색약',
-        options: price('40,000원 미만', '40,000~55,000원', '55,000~70,000원', '70,000~85,000원', '85,000~100,000원', '100,000원 이상') },
-      { id: 'Q19', col: 'Q19 뿌리 염색', type: 'price',
-        label: '뿌리 염색', hint: '새로 자란 부분만',
-        options: price('30,000원 미만', '30,000~40,000원', '40,000~50,000원', '50,000~60,000원', '60,000원 이상') },
-      { id: 'Q20', col: 'Q20 탈색 1회', type: 'price',
-        label: '탈색 1회', hint: '단발 기준',
-        options: price('40,000원 미만', '40,000~60,000원', '60,000~80,000원', '80,000~100,000원', '100,000원 이상') },
-      { id: 'Q21', col: 'Q21 클리닉', type: 'price',
-        label: '클리닉(영양) 단독', hint: '펌·염색에 추가할 때',
-        options: price('20,000원 미만', '20,000~30,000원', '30,000~40,000원', '40,000~50,000원', '50,000원 이상') },
-      { id: 'Q22', col: 'Q22 커트 비싸다고 느끼는 가격(원)', type: 'money', required: true,
-        label: '커트가 얼마 이상이면 비싸서 다른 미용실을 찾으시겠어요?', hint: '숫자로 적어 주세요. 예: 30000' },
-      { id: 'Q23', col: 'Q23 커트 너무 싸서 걱정되는 가격(원)', type: 'money',
-        label: '커트가 얼마보다 싸면 오히려 실력이 걱정되나요?', hint: '상관없으면 비워 두셔도 돼요' },
+        options: ['15,000원 미만', '15,000~18,000원', '18,000~21,000원', '21,000~25,000원', '25,000~30,000원', '30,000원 이상'] },
+      { id: 'Q10', col: 'Q10 다운펌 (커트 제외)', type: 'price',
+        label: '다운펌', hint: '옆머리·뒷머리 누르는 펌 · 커트 비용 제외 금액',
+        options: ['20,000원 미만', '20,000~30,000원', '30,000~40,000원', '40,000원 이상'] },
     ],
   },
   {
-    title: '이런 미용실이면 좋겠어요',
+    title: '이런 바버샵이면 좋겠어요',
     items: [
-      { id: 'Q24', col: 'Q24 기장 추가요금', type: 'radio', required: true,
-        label: '머리 길이에 따라 요금이 추가되는 것, 어떻게 생각하세요?',
-        options: ['길이에 따라 추가되는 건 괜찮다', '길이와 상관없이 한 가격이 좋다', '상관없다'] },
-      { id: 'Q25', col: 'Q25 선호 가격 방식', type: 'radio', required: true,
-        label: '어떤 가격 방식이 더 좋으세요?',
-        options: ['기본가는 낮고, 약제·옵션을 골라 추가하는 방식', '처음부터 모두 포함된 가격 (추가 요금 없음)', '상관없다'] },
-      { id: 'Q26', col: 'Q26 끌리는 혜택', type: 'checkbox', required: true, max: 3, cols2: true,
+      { id: 'Q11', col: 'Q11 끌리는 혜택', type: 'checkbox', required: true, max: 3, cols2: true,
         label: '가장 끌리는 혜택은?', hint: '최대 3개',
         options: ['첫 방문 할인', '학생 할인', '정액권 충전 보너스', '재방문 할인', '리뷰 작성 할인', '포인트 적립'] },
-      { id: 'Q27', col: 'Q27 방문 시간대', type: 'checkbox', required: true, cols2: true,
-        label: '주로 언제 미용실에 가세요?', hint: '해당하는 것 모두',
-        options: ['평일 낮', '평일 저녁(18시 이후)', '주말 낮', '주말 저녁'] },
-      { id: 'Q28', col: 'Q28 편한 예약 방법', type: 'radio', required: true, cols2: true,
+      { id: 'Q12', col: 'Q12 방문 시간대', type: 'checkbox', required: true, cols2: true,
+        label: '주로 언제 가세요?', hint: '해당하는 것 모두',
+        options: ['평일 낮 (15시 전)', '평일 오후 (15~18시)', '평일 저녁 (18시 이후)', '주말 낮 (15시 전)', '주말 오후 (15~18시)', '주말 저녁 (18시 이후)'] },
+      { id: 'Q13', col: 'Q13 편한 예약 방법', type: 'radio', required: true, cols2: true,
         label: '가장 편한 예약 방법은?',
         options: ['네이버 예약', '카카오톡 채널', '전화', '예약 없이 방문'] },
-      { id: 'Q29', col: 'Q29 선호 매장 형태', type: 'radio', required: true,
-        label: '어떤 미용실이 더 끌리세요?',
-        options: ['1인 미용실 (원장님이 처음부터 끝까지)', '디자이너가 여러 명인 미용실', '상관없다'] },
-      { id: 'Q30', col: 'Q30 자유 의견', type: 'textarea',
-        label: '바라는 점이나, 지금 다니는 미용실에서 아쉬운 점이 있다면 적어 주세요.', hint: '선택' },
+      { id: 'Q14', col: 'Q14 선호 매장 형태', type: 'radio', required: true,
+        label: '어떤 바버샵이 더 끌리세요?',
+        options: ['1인 바버샵 (원장님이 처음부터 끝까지)', '바버가 여러 명인 바버샵', '상관없다'] },
+      { id: 'Q15', col: 'Q15 자유 의견', type: 'textarea',
+        label: '바라는 점이나, 지금 다니는 곳에서 아쉬운 점이 있다면 적어 주세요.', hint: '선택' },
     ],
   },
 ];
@@ -356,6 +311,8 @@ function renderQuestion(q) {
     fs.append(h('div', { class: 'money' },
       h('input', { class: 'text', type: 'text', inputmode: 'numeric', name: q.id, placeholder: '예: 30,000', autocomplete: 'off' }),
       h('span', { text: '원' })));
+  } else if (q.type === 'text') {
+    fs.append(h('input', { class: 'text', type: 'text', name: q.id, maxlength: 40, placeholder: '예: 홍길동', autocomplete: 'name' }));
   } else if (q.type === 'textarea') {
     fs.append(h('textarea', { name: q.id, maxlength: 1000, placeholder: '자유롭게 적어 주세요' }));
   }
@@ -393,6 +350,7 @@ function valueOf(q) {
   }
   if (q.type === 'checkbox') return $$('input:checked', fs).map(i => i.value).join(' | ');
   if (q.type === 'money') return $('input', fs).value.replace(/[^\d]/g, '');
+  if (q.type === 'text') return $('input', fs).value.trim();
   if (q.type === 'textarea') return $('textarea', fs).value.trim();
   return '';
 }
@@ -408,7 +366,7 @@ function refresh() {
     const vis = isVisible(q, a);
     fs.hidden = !vis;
     if (!vis) continue;
-    $('.qn', fs).textContent = `${++n}.`;
+    $('.qn', fs).textContent = q.numbered === false ? '' : `${++n}.`;
     if (q.required) { needed++; if (a[q.id]) done++; }
     if (fs.classList.contains('invalid') && a[q.id]) fs.classList.remove('invalid');
 
